@@ -1,0 +1,19 @@
+{
+  "node": {
+    "4039b4bf0ca9e09b42b5ceb787e160afe60ccc8ae6": {
+      "workers": {
+        "app/book-demo/page": {
+          "moduleId": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22%2FUsers%2Frudrajha%2FLibrary%2FCloudStorage%2FGoogleDrive-rudrarajjha2004%40gmail.com%2FMy%20Drive%2FImportant%2FWebsite%2Fcompliance%2Fapp%2Factions%2Fbook-demo.ts%22%2C%5B%7B%22id%22%3A%224039b4bf0ca9e09b42b5ceb787e160afe60ccc8ae6%22%2C%22exportedName%22%3A%22submitDemoRequest%22%2C%22filename%22%3A%22app%2Factions%2Fbook-demo.ts%22%7D%5D%5D%5D&__client_imported__=true!",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/book-demo/page": "action-browser"
+      },
+      "filename": "app/actions/book-demo.ts",
+      "exportedName": "submitDemoRequest"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "Za+iF3KO1wdJSH2A92yMXighZfn5kbhRYXcrX7gx+zo="
+}

@@ -1,0 +1,555 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { FileText, AlertTriangle, CheckCircle2, Scan, Shield, Search, LayoutDashboard, FileCheck, ArrowUpRight, Activity } from "lucide-react";
+
+// --- Visual Components (The "Screen" Content) ---
+
+// 1. Chaos Visual (Enhanced with connections and more density)
+const ChaosVisual = () => {
+  const [mounted, setMounted] = useState(false);
+  const [items, setItems] = useState<Array<{ x: number, y: number, r: number, delay: number, z: number }>>([]);
+
+  React.useEffect(() => {
+    setMounted(true);
+    setItems([...Array(20)].map(() => ({
+      x: Math.random() * 300 - 150,
+      y: Math.random() * 300 - 150,
+      r: Math.random() * 360,
+      delay: Math.random() * 3,
+      z: Math.floor(Math.random() * 10)
+    })));
+  }, []);
+
+  if (!mounted) return <div className="w-full h-full bg-slate-950" />;
+
+  return (
+    <div className="relative w-full h-full bg-slate-950 flex items-center justify-center overflow-hidden">
+      {/* Background Noise: Subtle animated connections */}
+      <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+      </svg>
+
+      {/* Scattered Files - Increased density */}
+      {items.map((item, i) => (
+        <motion.div
+          key={i}
+          initial={{
+            x: item.x,
+            y: item.y,
+            rotate: item.r,
+            opacity: 0.5
+          }}
+          animate={{
+            y: [0, -15, 0],
+            rotate: [0, 10, -10, 0],
+            opacity: [0.5, 0.8, 0.5]
+          }}
+          transition={{
+            duration: 4 + item.delay, // Use stored random delay
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: i * 0.2
+          }}
+          className="absolute p-3 rounded-lg bg-slate-900 border border-slate-700/50 shadow-2xl flex items-center gap-2 backdrop-blur-md"
+          style={{
+            // Use deterministic positions for initial render if possible, or just use the stored values
+            // We use stored values which are set on mount, so no mismatch.
+            // But we need to use 'top' and 'left' based on the random values too? 
+            // The previous code used styles for position. I'll translate item.x/y into top/left or just transform.
+            // The previous code used `top: 20 + ran * 60%`. Let's stick to that logic but use state values.
+            top: `${20 + (item.y + 150) / 300 * 60}%`, // re-map back to ~20-80% range roughly
+            left: `${20 + (item.x + 150) / 300 * 60}%`,
+            zIndex: item.z
+          }}
+        >
+          {i % 4 === 0 ? <FileText className="w-5 h-5 text-slate-500" /> :
+            i % 4 === 1 ? <AlertTriangle className="w-5 h-5 text-amber-500" /> :
+              i % 4 === 2 ? <Search className="w-5 h-5 text-red-400" /> :
+                <FileCheck className="w-5 h-5 text-indigo-400" />}
+
+          {/* Fake Text Lines */}
+          <div className="space-y-1">
+            <div className="w-12 h-1.5 bg-slate-700/50 rounded-full" />
+            <div className="w-8 h-1.5 bg-slate-800/50 rounded-full" />
+          </div>
+        </motion.div>
+      ))}
+
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-center w-full px-6">
+        <motion.div
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium mb-2 backdrop-blur-sm"
+        >
+          <AlertTriangle className="w-3 h-3 inline mr-1.5" />
+          Compliance Risk: Critical
+        </motion.div>
+        <p className="text-slate-500 text-xs uppercase tracking-widest font-medium">Unmapped Data • Missing Policies</p>
+      </div>
+    </div>
+  );
+};
+
+// 2. Scanner Visual (Enhanced with Matrix/Code effect)
+const ScannerVisual = () => {
+  const [mounted, setMounted] = useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return <div className="w-full h-full bg-slate-950" />;
+
+  return (
+    <div className="relative w-full h-full bg-slate-950 flex flex-col items-center justify-center overflow-hidden">
+      {/* Background "Code" Stream */}
+      <div className="absolute inset-0 opacity-20 font-mono text-[10px] leading-3 text-indigo-400 overflow-hidden p-4 select-none pointer-events-none">
+        {Array(40).fill("01 DATA_CHUNK_PARSED PROCESS_ID_8X2 TYPE:PII_SENSITIVE STATUS:MAPPED ENCRYPTION:AES256 DESTINATION:SILO_4 ").map((s, i) => (
+          <motion.div
+            key={i}
+            initial={{ x: -100 }}
+            animate={{ x: 0 }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear", delay: i * 0.1 }}
+            className="whitespace-nowrap"
+          >
+            {s}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Grid of "Files" being scanned */}
+      <div className="grid grid-cols-4 gap-3 p-8 w-full max-w-sm relative z-10">
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1, backgroundColor: i < 12 ? "rgba(99,102,241,0.2)" : "rgba(30,41,59,0.8)" }}
+            transition={{ delay: i * 0.05 }}
+            className={`h-10 rounded border ${i < 12 ? "border-indigo-500/50" : "border-slate-800"} flex items-center justify-center backdrop-blur-sm`}
+          >
+            {i < 12 && <div className="w-4 h-1 rounded-full bg-indigo-500" />}
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Scan Line */}
+      <motion.div
+        animate={{ top: ["-10%", "110%"] }}
+        transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+        className="absolute left-0 right-0 h-32 bg-gradient-to-b from-transparent via-indigo-500/20 to-transparent z-20 border-b border-indigo-400/50 shadow-[0_4px_20px_rgba(99,102,241,0.3)] pointer-events-none"
+      />
+
+      <div className="absolute bottom-10 flex flex-col items-center gap-2 z-20">
+        <div className="flex items-center gap-2 text-indigo-300 text-sm font-semibold tracking-wide bg-slate-950/80 px-4 py-2 rounded-full border border-indigo-500/30 backdrop-blur-md shadow-lg">
+          <Scan className="w-4 h-4 animate-spin-slow" />
+          AI Auto-Mapping
+        </div>
+        <div className="flex gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce" />
+          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce delay-100" />
+          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-bounce delay-200" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// 3. Dashboard Visual (Enhanced with Chart and Badges)
+const DashboardVisual = () => {
+  const [mounted, setMounted] = useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return <div className="w-full h-full bg-slate-950" />;
+
+  return (
+    <div className="relative w-full h-full bg-slate-950 flex flex-col p-6 overflow-hidden">
+      {/* Background Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+
+      <div className="flex gap-4 h-full relative z-10">
+        {/* Sidebar */}
+        <div className="w-16 h-full rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center py-6 gap-6 shadow-xl backdrop-blur-sm">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/20 shrink-0" />
+          <div className="w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center text-slate-500 shrink-0"><LayoutDashboard className="w-5 h-5" /></div>
+          <div className="w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center text-slate-500 shrink-0"><Activity className="w-5 h-5" /></div>
+          <div className="mt-auto w-10 h-10 rounded-full bg-slate-800 shrink-0" />
+        </div>
+
+        {/* Main Interface */}
+        <div className="flex-1 flex flex-col gap-4 min-w-0">
+          {/* Header */}
+          <div className="h-16 w-full rounded-2xl bg-slate-900 border border-slate-800 flex items-center px-6 justify-between shadow-lg backdrop-blur-sm shrink-0">
+            <div>
+              <div className="h-2 w-24 bg-slate-700/50 rounded-full mb-1.5" />
+              <div className="h-3 w-32 bg-slate-600 rounded-full" />
+            </div>
+            <div className="flex gap-2">
+              <div className="h-8 w-20 rounded-lg bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xs font-medium">Export Report</div>
+            </div>
+          </div>
+
+          {/* Stats & Charts */}
+          <div className="grid grid-cols-2 gap-4 shrink-0">
+            <div className="h-32 rounded-2xl bg-slate-900 border border-indigo-500/30 p-5 shadow-lg relative overflow-hidden group backdrop-blur-sm">
+              <div className="flex justify-between items-start mb-2">
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center"><Activity className="w-4 h-4 text-indigo-400" /></div>
+                <ArrowUpRight className="w-4 h-4 text-emerald-500" />
+              </div>
+              <div className="text-2xl font-bold text-white mb-1">98%</div>
+              <div className="text-xs text-slate-500">Compliance Score</div>
+
+              {/* Fake Area Chart */}
+              <svg className="absolute bottom-0 left-0 right-0 h-12 w-full text-indigo-500/20 fill-current opacity-50 group-hover:opacity-80 transition-opacity" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <path d="M0 20 L0 10 Q 10 5 20 12 T 40 8 T 60 15 T 80 5 L 100 10 L 100 20 Z" />
+              </svg>
+            </div>
+
+            <div className="h-32 rounded-2xl bg-slate-900 border border-slate-800 p-5 shadow-lg backdrop-blur-sm">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center mb-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /></div>
+              <div className="text-2xl font-bold text-white mb-1">142</div>
+              <div className="text-xs text-slate-500">Controls Monitored</div>
+              <div className="mt-3 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-full w-[85%] bg-emerald-500 rounded-full" />
+              </div>
+            </div>
+          </div>
+
+          {/* Data List */}
+          <div className="flex-1 rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3 relative overflow-hidden backdrop-blur-sm min-h-0">
+            {/* List Header */}
+            <div className="flex gap-4 pb-2 border-b border-white/5 mb-2 px-2 shrink-0">
+              <div className="w-24 h-2 bg-slate-700/50 rounded-full" />
+              <div className="w-16 h-2 bg-slate-700/50 rounded-full ml-auto" />
+            </div>
+
+            {/* Rolling rows */}
+            <div className="overflow-hidden">
+              {[...Array(5)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ x: -20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.5 + i * 0.1 }}
+                  className="h-12 w-full mb-3 rounded-xl bg-slate-950/50 border border-slate-800 flex items-center px-4 gap-4 hover:bg-slate-800/50 transition-colors"
+                >
+                  <div className={`w-2 h-2 rounded-full ${i === 0 ? "bg-amber-500" : "bg-emerald-500"}`} />
+                  <div className="flex-1 space-y-1.5">
+                    <div className="w-32 h-2 bg-slate-600 rounded-full" />
+                    <div className="w-20 h-1.5 bg-slate-700/50 rounded-full" />
+                  </div>
+                  <div className="px-2 py-1 rounded bg-slate-800 text-[10px] text-slate-400 font-mono">
+                    {i === 0 ? "REVIEW" : "READY"}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// 4. Success Visual (Enhanced with particles)
+const SuccessVisual = () => {
+  const [mounted, setMounted] = useState(false);
+  const [particles, setParticles] = useState<Array<{ left: number, delay: number, duration: number }>>([]);
+
+  React.useEffect(() => {
+    setMounted(true);
+    setParticles([...Array(15)].map(() => ({
+      left: Math.random() * 100,
+      delay: Math.random() * 2,
+      duration: 2 + Math.random() * 2
+    })));
+  }, []);
+
+  if (!mounted) return <div className="w-full h-full bg-[#022c22]" />;
+
+  return (
+    <div className="relative w-full h-full bg-[#022c22] overflow-hidden flex flex-col items-center justify-center text-center p-8">
+      {/* Radial Burst Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.2),transparent_70%)] pointer-events-none" />
+
+      {/* Floating Particles */}
+      {particles.map((p, i) => (
+        <motion.div
+          key={i}
+          animate={{ y: [0, -100] }}
+          transition={{ duration: p.duration, repeat: Infinity, ease: "linear", delay: p.delay }}
+          className="absolute w-1 h-1 bg-emerald-400 rounded-full opacity-50"
+          style={{ left: `${p.left}%`, bottom: "-10%" }}
+        />
+      ))}
+
+      <motion.div
+        key="icon"
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+        className="relative z-10 w-32 h-32 rounded-full bg-gradient-to-tr from-emerald-500 to-emerald-400 flex items-center justify-center shadow-[0_0_80px_rgba(16,185,129,0.5)] mb-8"
+      >
+        <CheckCircle2 className="w-16 h-16 text-white" />
+        <div className="absolute inset-0 border-4 border-white/20 rounded-full animate-ping" />
+      </motion.div>
+
+      <motion.h3
+        key="title"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="text-3xl font-bold text-white mb-3 relative z-10"
+      >
+        Audit Ready
+      </motion.h3>
+
+      <motion.p
+        key="desc"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="text-emerald-200/90 text-lg relative z-10"
+      >
+        Systems compliant. Evidence logged. <br /> You are good to go.
+      </motion.p>
+
+      <motion.div
+        key="badges"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+        className="mt-10 grid grid-cols-2 gap-3 w-full max-w-xs relative z-10"
+      >
+        {["ISO 27001", "DPDP 2023", "GDPR", "SOC 2"].map((badge) => (
+          <div key={badge} className="px-3 py-2 rounded-lg bg-emerald-900/60 border border-emerald-500/30 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 backdrop-blur-md shadow-lg">
+            <Shield className="w-3 h-3" /> {badge}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
+// --- Scrollytelling Layout ---
+
+const chapters = [
+  {
+    id: "chaos",
+    title: "1. The Chaos",
+    heading: "Drowning in Spreadsheets?",
+    description: "Endless files, missing policies, and confusing regulations. Manual compliance is a ticking time bomb for penalties.",
+    visual: ChaosVisual,
+  },
+  {
+    id: "scanner",
+    title: "2. The AI Lens",
+    heading: "Instant Clarity",
+    description: "Our AI scans your entire stack, identifying gaps and mapping risks to the new DPDP 2023 laws in seconds.",
+    visual: ScannerVisual,
+  },
+  {
+    id: "dashboard",
+    title: "3. Central Command",
+    heading: "One Dashboard to Rule Them All",
+    description: "Manage consent, vendor risks, and access requests from a single, unified interface. No more jumping between tools.",
+    visual: DashboardVisual,
+  },
+  {
+    id: "success",
+    title: "4. Audit Ready",
+    heading: "Be Invincible",
+    description: "Generate audit-ready reports with one click. Prove your compliance to investors, partners, and regulators.",
+    visual: SuccessVisual,
+  },
+];
+
+// 5. Reusable Browser Window Component
+const BrowserWindow = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+  <div className={`relative bg-slate-900 border border-white/10 rounded-3xl overflow-hidden shadow-2xl shadow-indigo-900/20 ring-1 ring-white/5 backdrop-blur-sm ${className}`}>
+    {/* Window Controls */}
+    <div className="absolute top-0 left-0 right-0 h-10 bg-slate-900/90 border-b border-white/5 flex items-center px-4 gap-2 z-20 backdrop-blur-sm">
+      <div className="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/50" />
+      <div className="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50" />
+      <div className="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/50" />
+    </div>
+    {/* Content Area */}
+    <div className="absolute inset-x-0 top-10 bottom-0 bg-slate-950">
+      {children}
+    </div>
+  </div>
+);
+
+export default function TourPage() {
+  const [activeStep, setActiveStep] = useState(0);
+
+  return (
+    <div className="min-h-screen bg-[#020617] text-slate-200 selection:bg-indigo-500/30 overflow-x-hidden" >
+
+      {/* Global Background Grid */}
+      < div className="fixed inset-0 pointer-events-none z-0" >
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-indigo-900/20 rounded-[100%] blur-[120px] mix-blend-screen opacity-50" />
+      </div >
+
+      {/* Intro Hero */}
+      < section className="pt-32 pb-24 px-6 text-center max-w-4xl mx-auto relative z-10" >
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-white/10 text-slate-400 text-sm mb-8 backdrop-blur-md shadow-lg">
+          <LayoutDashboard className="w-4 h-4 text-indigo-400" /> Platform Tour
+        </div>
+        <h1 className="text-5xl md:text-8xl font-bold tracking-tight text-white mb-8">
+          See How It <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-white to-sky-300">
+            Works In Action
+          </span>
+        </h1>
+        <p className="text-xl md:text-2xl text-slate-400/90 mb-12 max-w-2xl mx-auto leading-relaxed">
+          From chaos to compliance in four simple steps. Scroll down to experience the workflow.
+        </p>
+      </section >
+
+      {/* Scrollytelling Container */}
+      < div className="relative max-w-7xl mx-auto px-6 pb-40 z-10" >
+        <div className="lg:grid lg:grid-cols-2 lg:gap-20 items-start">
+
+          {/* LEFT: Sticky Visual (Desktop Only) */}
+          <div className="hidden lg:block sticky top-32 h-[640px] w-full">
+            <BrowserWindow className="w-full h-full">
+              {/* Content */}
+              <motion.div
+                key={activeStep}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: "circOut" }}
+                className="w-full h-full"
+              >
+                {React.createElement(chapters[activeStep].visual)}
+              </motion.div>
+            </BrowserWindow>
+          </div>
+
+          {/* RIGHT: Scrollable Text Content */}
+          <div className="space-y-48 py-10 lg:py-0">
+            {chapters.map((chapter, index) => (
+              <motion.div
+                key={chapter.id}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ margin: "-50% 0px -50% 0px", once: false }}
+                onViewportEnter={() => setActiveStep(index)}
+                variants={{
+                  hidden: { opacity: 0.2 },
+                  visible: {
+                    opacity: 1,
+                    transition: { staggerChildren: 0.1 }
+                  }
+                }}
+                className="min-h-[60vh] flex flex-col justify-center"
+              >
+                {/* Mobile Visual (Visible only on small screens) */}
+                <BrowserWindow className="lg:hidden w-full h-[400px] mb-10">
+                  {React.createElement(chapter.visual)}
+                </BrowserWindow>
+
+                <motion.div
+                  variants={{
+                    hidden: { opacity: 0, x: -20 },
+                    visible: { opacity: 1, x: 0, transition: { duration: 0.5 } }
+                  }}
+                  className="flex items-center gap-4 mb-6"
+                >
+                  <motion.span
+                    variants={{
+                      hidden: { scale: 0 },
+                      visible: { scale: 1, transition: { type: "spring", stiffness: 300, damping: 20 } }
+                    }}
+                    className="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-500/20 text-indigo-400 text-sm font-bold ring-1 ring-indigo-500/50 shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+                  >
+                    {index + 1}
+                  </motion.span>
+                  <span className="text-indigo-400 font-bold tracking-widest uppercase text-sm">
+                    {chapter.title.split(". ")[1]}
+                  </span>
+                </motion.div>
+
+                <motion.h2
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                  }}
+                  className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
+                >
+                  {chapter.heading}
+                </motion.h2>
+
+                <motion.p
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                  }}
+                  className="text-lg md:text-xl text-slate-400 leading-relaxed mb-10"
+                >
+                  {chapter.description}
+                </motion.p>
+
+                {index === 3 && (
+                  <motion.div
+                    variants={{
+                      hidden: { opacity: 0, y: 20 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.2 } }
+                    }}
+                    className="flex flex-col sm:flex-row gap-4"
+                  >
+                    <Button asChild size="lg" className="bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/25 text-lg">
+                      <Link href="/signup">Start Free Trial</Link>
+                    </Button>
+                    <Button asChild variant="outline" size="lg" className="border-white/20 hover:bg-white/10 text-lg">
+                      <Link href="/pricing">View Pricing</Link>
+                    </Button>
+                  </motion.div>
+                )}
+
+                {/* Visual Connector Line */}
+                {index < 3 && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    whileInView={{ height: 96, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.3 }}
+                    className="w-px bg-gradient-to-b from-indigo-500/50 to-transparent mt-12 ml-5"
+                  />
+                )}
+              </motion.div>
+            ))}
+          </div>
+
+        </div>
+      </div >
+
+      {/* Footer CTA */}
+      < section className="py-24 border-t border-white/5 bg-slate-900/30 relative overflow-hidden" >
+        <div className="absolute inset-0 bg-indigo-600/5" />
+        <div className="max-w-4xl mx-auto text-center px-6 relative z-10">
+          <h2 className="text-4xl font-bold text-white mb-8">Ready to streamline your compliance?</h2>
+          <div className="flex justify-center gap-4">
+            <Button asChild size="lg" className="h-14 px-10 text-lg bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-500/20">
+              <Link href="/signup">Get Started Now</Link>
+            </Button>
+          </div>
+        </div>
+      </section >
+
+    </div >
+  );
+}

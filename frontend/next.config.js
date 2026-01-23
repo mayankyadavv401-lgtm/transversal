@@ -2,11 +2,9 @@ const path = require("path");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
   images: {
-    unoptimized: true,
+    unoptimized: true, // optional; safe to keep
   },
-  outputFileTracingRoot: __dirname,
 };
 
 module.exports = nextConfig;

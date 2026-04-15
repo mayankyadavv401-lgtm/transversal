@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DPDPA Compliance Assessment — Transversal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f8fa;--surface:#fff;--surface2:#f1f4f8;
+  --border:rgba(0,0,0,0.08);--border-md:rgba(0,0,0,0.14);
+  --text:#0d1117;--text2:#4a5568;--text3:#8a9ab5;
+  --teal:#0f7b60;--teal-lt:#e0f5ee;--teal-mid:#1D9E75;
+  --amber:#92560a;--amber-lt:#fef3e2;
+  --red:#991b1b;--red-lt:#fef2f2;
+  --blue:#1850a0;--blue-lt:#e6f0fd;
+  --dark:#07101f;--dark2:#0d1a2e;--dark3:#162033;--dark4:#1e2a3a;
+  --dt:#f1f5f9;--dt2:#64748b;--dt3:#4e6a8a;
+  --r:10px;--rs:6px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* NAV */
+nav{background:var(--surface);border-bottom:.5px solid var(--border);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;text-decoration:none;color:var(--text)}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-mid)}
+.nav-pill{font-size:12px;color:var(--dt);background:var(--blue);padding:6px 14px;border-radius:var(--rs);text-decoration:none;font-weight:500;transition:background .15s}
+.nav-pill:hover{background:#0c3d87}
+
+/* HERO */
+.hero{background:var(--dark);padding:4.5rem 2rem 3.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(29,158,117,0.07) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;top:-50px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(55,138,221,0.05);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(29,158,117,0.12);border:.5px solid rgba(29,158,117,0.25);color:#5DCAA5;font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:.07em;text-transform:uppercase}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-mid)}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(26px,5vw,46px);font-weight:400;color:var(--dt);line-height:1.15;margin-bottom:1rem;max-width:660px;margin-left:auto;margin-right:auto}
+.hero h1 em{font-style:italic;color:#5DCAA5}
+.hero p{font-size:15px;color:var(--dt3);line-height:1.65;max-width:500px;margin:0 auto 0}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:.5px solid var(--dark4)}
+.hstat strong{display:block;font-size:22px;font-weight:500;color:var(--dt)}
+.hstat span{font-size:12px;color:var(--dt3)}
+
+/* MAIN */
+.main{max-width:780px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+
+/* LEAD FORM */
+.form-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:1.75rem;margin-bottom:1.25rem}
+.form-intro{display:flex;align-items:center;gap:8px;margin-bottom:1.25rem}
+.form-intro-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-mid)}
+.form-intro-text{font-size:13px;font-weight:500;color:var(--text2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:500;color:var(--text2)}
+.field input,.field select{padding:9px 12px;border:.5px solid var(--border-md);border-radius:var(--rs);font-size:14px;font-family:inherit;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s;width:100%}
+.field input:focus,.field select:focus{border-color:var(--teal-mid)}
+.field input::placeholder{color:var(--text3)}
+.form-footer{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:1.25rem}
+.form-note{font-size:11px;color:var(--text3)}
+.btn-start{padding:10px 22px;background:var(--teal-mid);border:none;border-radius:var(--rs);color:#fff;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:background .15s}
+.btn-start:hover{background:var(--teal)}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:1.5rem}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-label{font-size:12px;color:var(--text2)}
+.progress-pct{font-size:12px;font-weight:500;color:var(--teal-mid)}
+.progress-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-bar{height:100%;background:var(--teal-mid);border-radius:2px;transition:width .4s ease}
+.section-tabs{display:flex;gap:4px;margin-bottom:1.25rem;flex-wrap:wrap}
+.stab{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;border:.5px solid var(--border);color:var(--text3);background:transparent;cursor:default;transition:all .2s}
+.stab.done{background:var(--teal-lt);border-color:var(--teal-mid);color:var(--teal)}
+.stab.active{background:var(--dark);border-color:var(--dark3);color:var(--dt)}
+
+/* QUESTION CARD */
+.q-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem}
+.q-section-tag{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:.625rem}
+.q-number{font-size:11px;color:var(--text3);margin-bottom:.375rem}
+.q-text{font-size:15px;font-weight:500;line-height:1.45;margin-bottom:.5rem}
+.q-sub{font-size:12px;color:var(--text2);background:var(--surface2);border-left:3px solid var(--teal-mid);padding:6px 10px;border-radius:0 var(--rs) var(--rs) 0;margin-bottom:1.125rem;line-height:1.5}
+.q-sub.hide{display:none}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border:.5px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:border-color .15s,background .15s;font-size:14px;line-height:1.4}
+.opt:hover{border-color:var(--border-md);background:var(--surface2)}
+.opt.sel{border-color:var(--teal-mid);background:var(--teal-lt)}
+.opt-radio{width:16px;height:16px;min-width:16px;border-radius:50%;border:1.5px solid var(--border-md);margin-top:1px;position:relative;transition:all .15s;flex-shrink:0}
+.opt.sel .opt-radio{background:var(--teal-mid);border-color:var(--teal-mid)}
+.opt.sel .opt-radio::after{content:'';position:absolute;left:4px;top:1px;width:5px;height:9px;border:1.5px solid #fff;border-top:none;border-left:none;transform:rotate(40deg)}
+.opt-text{flex:1;color:var(--text)}
+
+/* NAV ROW */
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.nav-info{font-size:12px;color:var(--text2)}
+.q-btns{display:flex;gap:8px}
+.btn-back{padding:8px 16px;border:.5px solid var(--border-md);border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;background:transparent;color:var(--text);transition:all .15s}
+.btn-back:hover{background:var(--surface2)}
+.btn-back:disabled{opacity:.4;cursor:not-allowed}
+.btn-next{padding:8px 18px;border:none;border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;background:var(--teal-mid);color:#fff;transition:all .15s}
+.btn-next:hover{background:var(--teal)}
+.btn-next:disabled{opacity:.4;cursor:not-allowed}
+
+/* LOADING */
+.loading-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:3rem 1.5rem;text-align:center}
+.spinner{width:40px;height:40px;border:2.5px solid var(--border);border-top-color:var(--teal-mid);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1.25rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-steps{max-width:280px;margin:1.25rem auto 0;display:flex;flex-direction:column;gap:7px}
+.ls{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);transition:color .3s}
+.ls.active{color:var(--text)}
+.ls.done{color:var(--teal-mid)}
+.ls-dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--border-md);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700}
+.ls.done .ls-dot{background:var(--teal-mid);border-color:var(--teal-mid);color:#fff}
+.ls.active .ls-dot{border-color:var(--teal-mid)}
+
+/* RESULTS */
+.score-hero{background:var(--dark);border:.5px solid var(--dark3);border-radius:var(--r);padding:2rem;margin-bottom:1.25rem}
+.score-top{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.ring-wrap{position:relative;width:110px;height:110px;flex-shrink:0}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-big{font-size:28px;font-weight:500;display:block;color:var(--dt)}
+.ring-sub{font-size:10px;color:var(--dt3)}
+.score-meta{flex:1;min-width:180px}
+.score-grade{font-size:19px;font-weight:500;color:var(--dt);margin-bottom:5px}
+.score-verdict{font-size:13px;color:var(--dt2);line-height:1.55;margin-bottom:10px}
+.rpill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;border:.5px solid}
+.rp-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.rp-l{background:rgba(29,158,117,.1);color:#5DCAA5;border-color:rgba(29,158,117,.3)}
+.rp-m{background:rgba(217,119,6,.1);color:#FAC775;border-color:rgba(217,119,6,.3)}
+.rp-h{background:rgba(220,38,38,.1);color:#F09595;border-color:rgba(220,38,38,.3)}
+.rp-c{background:rgba(220,38,38,.18);color:#F09595;border-color:rgba(220,38,38,.45)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:420px){.stat-row{grid-template-columns:1fr 1fr}}
+.stat{background:var(--dark2);border-radius:var(--rs);padding:12px 14px}
+.stat-l{font-size:11px;color:var(--dt3);margin-bottom:4px}
+.stat-v{font-size:20px;font-weight:500}
+.sv-g{color:#5DCAA5}.sv-w{color:#FAC775}.sv-b{color:#F09595}
+
+/* SECTION SCORES */
+.section-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem}
+@media(max-width:460px){.section-scores{grid-template-columns:1fr}}
+.ss-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem}
+.ss-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:.5rem}
+.ss-name{font-size:13px;font-weight:500;margin-bottom:.625rem}
+.ss-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:5px}
+.ss-bar{height:100%;border-radius:3px;transition:width .5s ease}
+.ss-pct{font-size:12px;font-weight:500}
+
+/* FINDINGS */
+.findings-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem}
+.card-label{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem}
+.finding{display:flex;align-items:flex-start;gap:11px;padding:10px 12px;border:.5px solid var(--border);border-radius:0 var(--rs) var(--rs) 0;margin-bottom:7px}
+.finding:last-child{margin-bottom:0}
+.f-crit{border-left:3px solid #dc2626}
+.f-warn{border-left:3px solid #d97706}
+.f-pass{border-left:3px solid var(--teal-mid)}
+.f-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.f-crit .f-icon{background:var(--red-lt);color:var(--red)}
+.f-warn .f-icon{background:var(--amber-lt);color:var(--amber)}
+.f-pass .f-icon{background:var(--teal-lt);color:var(--teal)}
+.f-body{flex:1}
+.f-q{font-size:12px;color:var(--text3);margin-bottom:2px}
+.f-ans{font-size:13px;font-weight:500;margin-bottom:2px}
+.f-note{font-size:12px;color:var(--text2);line-height:1.4}
+
+/* GATE */
+.gate-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--r);padding:1.75rem;text-align:center;margin-bottom:1.25rem}
+.gate-card h3{font-size:16px;font-weight:500;margin-bottom:.4rem}
+.gate-card p{font-size:13px;color:var(--text2);margin-bottom:1.125rem;line-height:1.55}
+.gate-row{display:flex;gap:8px;max-width:420px;margin:0 auto}
+.gate-input{flex:1;padding:10px 12px;border:.5px solid var(--border-md);border-radius:var(--rs);font-size:14px;font-family:inherit;color:var(--text);background:var(--surface);outline:none;transition:border-color .15s}
+.gate-input:focus{border-color:var(--teal-mid)}
+.btn-gate{padding:0 20px;height:44px;background:var(--teal-mid);border:none;border-radius:var(--rs);color:#fff;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn-gate:hover{background:var(--teal)}
+
+/* CTA */
+.cta-card{background:var(--dark);border:.5px solid var(--dark3);border-radius:var(--r);padding:2rem;text-align:center;margin-bottom:1.25rem}
+.cta-card h3{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--dt);margin-bottom:.5rem}
+.cta-card p{font-size:13px;color:var(--dt3);line-height:1.55;margin-bottom:1.5rem}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-cta{padding:10px 22px;border-radius:var(--rs);font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;border:.5px solid}
+.btn-cta.wh{background:#fff;border-color:#fff;color:var(--dark)}
+.btn-cta.wh:hover{background:#e2e8f0}
+.btn-cta.gh{background:transparent;border-color:var(--dark4);color:var(--dt2)}
+.btn-cta.gh:hover{background:var(--dark2)}
+
+.disc{font-size:11px;color:var(--text3);line-height:1.55;text-align:center;padding:.875rem 1.25rem;background:var(--surface);border:.5px solid var(--border);border-radius:var(--rs)}
+/* SCREEN FOOTER */
+.screen-footer{margin-top:1.75rem;padding:1rem 1.25rem;background:var(--surface);border:.5px solid var(--border);border-radius:var(--rs);text-align:center}
+.screen-footer p{font-size:11px;color:var(--text3);line-height:1.65}
+.screen-footer a{color:var(--teal-mid);text-decoration:none;font-weight:500}
+.screen-footer a:hover{text-decoration:underline}
+
+.h{display:none}
+.fade{animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://transversal.in" class="nav-brand"><div class="nav-dot"></div>Transversal</a>
+  <a href="https://transversal.in/book-demo" class="nav-pill">Book a demo →</a>
+</nav>
+
+<div class="hero">
+  <div class="badge"><div class="badge-dot"></div>Free DPDPA Compliance Assessment</div>
+  <h1>Is your company ready for <em>DPDPA?</em></h1>
+  <p>Answer 20 targeted questions and get your personalised compliance score — free, instant, built specifically for India's DPDP Act 2023.</p>
+  <div class="hero-stats">
+    <div class="hstat"><strong>₹250 Cr</strong><span>max penalty per violation</span></div>
+    <div class="hstat"><strong>20</strong><span>compliance checks</span></div>
+    <div class="hstat"><strong>5</strong><span>assessment areas</span></div>
+    <div class="hstat"><strong>3 min</strong><span>to complete</span></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- LEAD FORM -->
+  <div id="scr-form" class="fade">
+    <div class="form-card">
+      <div class="form-intro"><div class="form-intro-dot"></div><div class="form-intro-text">Transversal · DPDPA Readiness Check — your personalised report will be sent to your work email</div></div>
+      <div class="form-grid">
+        <div class="field"><label>Full name *</label><input type="text" id="f-name" placeholder="Priya Sharma"/></div>
+        <div class="field"><label>Work email *</label><input type="email" id="f-email" placeholder="priya@company.com"/></div>
+        <div class="field"><label>Company name *</label><input type="text" id="f-company" placeholder="Acme Technologies Pvt. Ltd."/></div>
+        <div class="field">
+          <label>Industry</label>
+          <select id="f-industry">
+            <option value="">Select industry</option>
+            <option>Fintech / BFSI</option><option>Healthcare / MedTech</option>
+            <option>E-commerce / Retail</option><option>SaaS / Technology</option>
+            <option>EdTech</option><option>Media & Entertainment</option>
+            <option>Manufacturing</option><option>Legal / Consulting</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Company size</label>
+          <select id="f-size">
+            <option value="">Select size</option>
+            <option>1–10 employees</option><option>11–50 employees</option>
+            <option>51–200 employees</option><option>201–500 employees</option><option>500+ employees</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Your role</label>
+          <select id="f-role">
+            <option value="">Select role</option>
+            <option>Founder / CEO</option><option>CTO / CISO</option>
+            <option>DPO / Compliance Officer</option><option>Legal Counsel</option>
+            <option>Product / Engineering</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-footer">
+        <span class="form-note">No spam. Your data is processed per Transversal's privacy policy.</span>
+        <button class="btn-start" onclick="startQuiz()">Begin assessment →</button>
+      </div>
+    </div>
+    <div class="screen-footer">
+      <p>By confirming, you consent to Transversal contacting you with your compliance report and related advisory. Your data is processed under India's DPDPA 2023. Read our <a href="https://transversal.in/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="scr-q" class="h fade">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label" id="prog-label">Question 1 of 20</span>
+        <span class="progress-pct" id="prog-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
+    </div>
+    <div class="section-tabs" id="sec-tabs"></div>
+    <div class="q-card" id="q-card">
+      <div class="q-section-tag" id="q-sec-tag"></div>
+      <div class="q-number" id="q-num"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-sub" id="q-sub"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="nav-row">
+      <span class="nav-info" id="nav-info"></span>
+      <div class="q-btns">
+        <button class="btn-back" id="btn-back" onclick="goBack()" disabled>← Back</button>
+        <button class="btn-next" id="btn-next" onclick="goNext()" disabled>Next →</button>
+      </div>
+    </div>
+    <div class="screen-footer">
+      <p>By confirming, you consent to Transversal contacting you with your compliance report and related advisory. Your data is processed under India's DPDPA 2023. Read our <a href="https://transversal.in/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="scr-load" class="h">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <div style="font-size:15px;font-weight:500;margin-bottom:.25rem">Calculating your compliance score</div>
+      <div style="font-size:13px;color:var(--text2)">Mapping your responses to DPDP Act 2023 requirements...</div>
+      <div class="load-steps" id="load-steps"></div>
+    </div>
+    <div class="screen-footer">
+      <p>By confirming, you consent to Transversal contacting you with your compliance report and related advisory. Your data is processed under India's DPDPA 2023. Read our <a href="https://transversal.in/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="scr-res" class="h fade">
+
+    <div class="score-hero">
+      <div class="score-top">
+        <div class="ring-wrap">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle cx="55" cy="55" r="46" fill="none" stroke="#162033" stroke-width="9"/>
+            <circle cx="55" cy="55" r="46" fill="none" id="score-arc"
+              stroke="#1D9E75" stroke-width="9" stroke-linecap="round"
+              stroke-dasharray="289.03" stroke-dashoffset="289.03"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-big" id="ring-num">0</span>
+            <span class="ring-sub">/ 100</span>
+          </div>
+        </div>
+        <div class="score-meta">
+          <div class="score-grade" id="s-grade">—</div>
+          <div class="score-verdict" id="s-verdict"></div>
+          <div class="rpill rp-m" id="r-pill"><div class="rp-dot"></div><span id="r-txt">Calculating...</span></div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-l">High risk areas</div><div class="stat-v sv-b" id="st-h">—</div></div>
+        <div class="stat"><div class="stat-l">Partial compliance</div><div class="stat-v sv-w" id="st-p">—</div></div>
+        <div class="stat"><div class="stat-l">Areas compliant</div><div class="stat-v sv-g" id="st-g">—</div></div>
+      </div>
+    </div>
+
+    <div class="section-scores" id="section-scores"></div>
+
+    <div class="findings-card">
+      <div class="card-label">Findings by question — <span id="res-name" style="text-transform:none;font-weight:400;color:var(--text3)"></span></div>
+      <div id="findings"></div>
+    </div>
+
+    <div class="gate-card" id="gate-card">
+      <h3>Get your full compliance roadmap</h3>
+      <p>Your personalised report — with a step-by-step remediation plan, DPDP Act clause citations, and a priority action list — will be sent to your email.</p>
+      <div class="gate-row">
+        <input type="email" class="gate-input" id="g-email" placeholder="your work email"/>
+        <button class="btn-gate" onclick="submitGate()">Send report</button>
+      </div>
+      <p style="font-size:11px;margin-top:.625rem;color:var(--text3)">No spam. Transversal's privacy policy applies.</p>
+    </div>
+
+    <div class="cta-card">
+      <h3>Start fixing these gaps today</h3>
+      <p>Transversal turns India's complex DPDP compliance stack into a guided, automated workflow — so you're audit-ready without a large legal team.</p>
+      <div class="cta-btns">
+        <button class="btn-cta wh" onclick="const p = window.location.port === '3000' ? ':3001' : ''; window.location.href=`${window.location.protocol}//${window.location.hostname}${p}/book-demo` ">Book a free demo →</button>
+        <button class="btn-cta gh" onclick="resetTool()">Retake assessment</button>
+      </div>
+    </div>
+
+    <div class="disc">This assessment provides a general compliance estimate under India's Digital Personal Data Protection Act 2023. It is not legal advice. Consult a qualified data protection professional for advice specific to your organisation. · Transversal · transversal.in · © 2026</div>
+
+    <div class="screen-footer">
+      <p>By confirming, you consent to Transversal contacting you with your compliance report and related advisory. Your data is processed under India's DPDPA 2023. Read our <a href="https://transversal.in/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* ─── QUESTION BANK (20 custom questions from document) ─── */
+const QUESTIONS = [
+
+  /* ── SECTION 1: Role & Entity Classification (Q1–Q4) ── */
+  {
+    section: "Role & entity classification",
+    sIdx: 0,
+    q: "Do you determine why and how personal data is collected or processed in your operations?",
+    hint: "If yes, you are likely classified as a Data Fiduciary under the DPDP Act — with the highest level of compliance obligations.",
+    opts: [
+      { text: "Yes — we decide the purpose and means of data processing", score: 0, flag: "crit" },
+      { text: "Partially — we influence some decisions but not all", score: 5, flag: "warn" },
+      { text: "No — we only follow instructions from another entity", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Role & entity classification",
+    sIdx: 0,
+    q: "Do you process personal data on behalf of another entity under a contract or instruction?",
+    hint: "If yes, you may be classified as a Data Processor — which still carries compliance obligations around security and breach reporting.",
+    opts: [
+      { text: "Yes — we process data strictly under client instructions", score: 10, flag: "pass" },
+      { text: "Sometimes — depends on the engagement type", score: 5, flag: "warn" },
+      { text: "No — we process data for our own purposes", score: 0, flag: "crit" }
+    ]
+  },
+  {
+    section: "Role & entity classification",
+    sIdx: 0,
+    q: "Do you jointly decide the purposes and means of processing personal data with any other entity (e.g., partner platforms, co-branded services)?",
+    hint: "Joint decision-making on data processing can create shared Data Fiduciary liability under the DPDP Act.",
+    opts: [
+      { text: "Yes — we co-determine data purposes with partners", score: 0, flag: "crit" },
+      { text: "In some partnerships only", score: 4, flag: "warn" },
+      { text: "No — we act independently or only as instructed", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Role & entity classification",
+    sIdx: 0,
+    q: "Do you have direct interaction with end-users / data principals, or do you only receive data indirectly?",
+    hint: "Direct interaction with data principals creates higher transparency and consent obligations under Sections 5 and 6.",
+    opts: [
+      { text: "Yes — we interact directly with users / data principals", score: 0, flag: "crit" },
+      { text: "Both — sometimes direct, sometimes indirect", score: 5, flag: "warn" },
+      { text: "No — we receive data indirectly through other entities", score: 10, flag: "pass" }
+    ]
+  },
+
+  /* ── SECTION 2: Data Types Processed (Q5–Q8) ── */
+  {
+    section: "Data types & sensitivity",
+    sIdx: 1,
+    q: "Do you collect or process any personal data that can identify an individual, directly or indirectly (name, phone, email, IP address, device ID, etc.)?",
+    hint: "Any such data constitutes 'personal data' under the DPDP Act and triggers the full compliance framework.",
+    opts: [
+      { text: "Yes — we collect identifiable personal data", score: 0, flag: "crit" },
+      { text: "Only anonymised or pseudonymised data", score: 7, flag: "warn" },
+      { text: "No — we do not collect any identifiable personal data", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Data types & sensitivity",
+    sIdx: 1,
+    q: "Do you process sensitive personal data such as financial data, health data, biometric data, or Government IDs (Aadhaar, PAN, etc.)?",
+    hint: "Sensitive data categories attract heightened obligations and are likely to face stricter rules under DPDP Rules 2025.",
+    opts: [
+      { text: "Yes — we process one or more sensitive data categories", score: 0, flag: "crit" },
+      { text: "Occasionally, for specific use cases only", score: 4, flag: "warn" },
+      { text: "No — we do not process any sensitive personal data", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Data types & sensitivity",
+    sIdx: 1,
+    q: "Do you process children's personal data (individuals under 18 years of age)?",
+    hint: "Processing children's data requires verifiable parental consent and strict restrictions under Section 9 of the DPDP Act — penalties up to ₹200 Cr.",
+    opts: [
+      { text: "Yes — our platform or service is used by or targets children", score: 0, flag: "crit" },
+      { text: "Possibly — we cannot currently verify user ages", score: 3, flag: "warn" },
+      { text: "No — we do not knowingly process data of minors", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Data types & sensitivity",
+    sIdx: 1,
+    q: "Do you collect or process user behavioural data, analytics, or tracking information (cookies, app usage, browsing patterns, etc.)?",
+    hint: "Tracking and analytics data constitutes personal data under DPDP if it can be linked to an individual — consent is required.",
+    opts: [
+      { text: "Yes — we use tracking / analytics tools extensively", score: 0, flag: "crit" },
+      { text: "Yes, but only essential / functional cookies — no advertising", score: 6, flag: "warn" },
+      { text: "No — we do not collect any behavioural or tracking data", score: 10, flag: "pass" }
+    ]
+  },
+
+  /* ── SECTION 3: Data Storage, Sharing & Transfers (Q9–Q12) ── */
+  {
+    section: "Storage, sharing & transfers",
+    sIdx: 2,
+    q: "Do you store personal data on cloud platforms, third-party servers, or SaaS tools?",
+    hint: "All third-party storage arrangements require Data Processing Agreements (DPAs) and appropriate security controls under DPDP.",
+    opts: [
+      { text: "Yes — we use cloud or third-party storage without formal DPAs", score: 0, flag: "crit" },
+      { text: "Yes — but we have DPAs in place with key providers", score: 6, flag: "warn" },
+      { text: "Yes — we have DPAs and security assessments with all providers", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Storage, sharing & transfers",
+    sIdx: 2,
+    q: "Do you share or transfer personal data to vendors, affiliates, external partners, or analytics platforms?",
+    hint: "Data sharing without a lawful basis or DPA in place is a direct DPDP violation. Each sharing arrangement must be documented.",
+    opts: [
+      { text: "Yes — we share data with third parties without formal agreements", score: 0, flag: "crit" },
+      { text: "Yes — some arrangements have agreements, others don't", score: 4, flag: "warn" },
+      { text: "Yes — all sharing arrangements are covered by formal DPAs", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Storage, sharing & transfers",
+    sIdx: 2,
+    q: "Do you transfer personal data outside India, or use foreign service providers who access Indian user data?",
+    hint: "Cross-border transfers are restricted under DPDP. Data may only be transferred to countries approved by the Central Government.",
+    opts: [
+      { text: "Yes — we transfer data internationally without formal controls", score: 0, flag: "crit" },
+      { text: "Yes — with some contractual safeguards but not fully audited", score: 4, flag: "warn" },
+      { text: "Yes — with full compliance and approved transfer mechanisms", score: 8, flag: "pass" },
+      { text: "No — all data is stored and processed within India", score: 10, flag: "pass" }
+    ]
+  },
+  {
+    section: "Storage, sharing & transfers",
+    sIdx: 2,
+    q: "Do you perform automated decision-making or profiling (AI scoring, credit scoring, targeted advertising, personalisation algorithms, etc.)?",
+    hint: "Automated decisions that significantly affect individuals may require additional safeguards and transparency under DPDP.",
+    opts: [
+      { text: "Yes — automated decisions affect users with no human review", score: 0, flag: "crit" },
+      { text: "Yes — with human oversight for significant decisions", score: 6, flag: "warn" },
+      { text: "No — we do not use automated decision-making on personal data", score: 10, flag: "pass" }
+    ]
+  },
+
+  /* ── SECTION 4: Consent & Lawful Basis (Q13–Q16) ── */
+  {
+    section: "Consent & lawful basis",
+    sIdx: 3,
+    q: "Do you obtain explicit, informed consent from users before collecting their personal data?",
+    hint: "Under Section 6(1) of the DPDP Act, consent must be obtained before processing. The notice must be clear and in plain language.",
+    opts: [
+      { text: "Yes — explicit consent collected via a compliant mechanism before collection", score: 10, flag: "pass" },
+      { text: "Partially — consent is implied or bundled into T&Cs", score: 3, flag: "warn" },
+      { text: "No — we collect data without explicit prior consent", score: 0, flag: "crit" }
+    ]
+  },
+  {
+    section: "Consent & lawful basis",
+    sIdx: 3,
+    q: "Is your consent mechanism freely given, specific to each purpose, informed, and unambiguous — not pre-ticked or bundled?",
+    hint: "Section 6(2) requires consent to be free, specific, informed, and unambiguous — generic or pre-ticked consent is invalid.",
+    opts: [
+      { text: "Yes — consent is granular, purpose-specific, and not pre-ticked", score: 10, flag: "pass" },
+      { text: "Partially — some aspects are compliant but not all four criteria are met", score: 5, flag: "warn" },
+      { text: "No — we use blanket consent or pre-ticked boxes", score: 0, flag: "crit" }
+    ]
+  },
+  {
+    section: "Consent & lawful basis",
+    sIdx: 3,
+    q: "Can users withdraw consent as easily as they gave it — at any time and without penalty?",
+    hint: "Section 6(4) requires that withdrawing consent must be as easy as giving it. Burying withdrawal in settings is non-compliant.",
+    opts: [
+      { text: "Yes — withdrawal is one-click and immediately honoured", score: 10, flag: "pass" },
+      { text: "Yes — but the process involves multiple steps or a request form", score: 5, flag: "warn" },
+      { text: "No — there is no clear mechanism for users to withdraw consent", score: 0, flag: "crit" }
+    ]
+  },
+  {
+    section: "Consent & lawful basis",
+    sIdx: 3,
+    q: "Do you rely on third-party consent (e.g., from clients or partners) instead of collecting it directly from the data principal?",
+    hint: "The DPDP Act generally requires consent to be obtained directly from the data principal. Relying on third-party consent without proper verification creates liability.",
+    opts: [
+      { text: "Yes — we rely primarily on client / partner consent", score: 0, flag: "crit" },
+      { text: "Sometimes — for some data types we rely on third-party consent", score: 4, flag: "warn" },
+      { text: "No — we always obtain consent directly from data principals", score: 10, flag: "pass" }
+    ]
+  },
+
+  /* ── SECTION 5: Policies, Rights & Security (Q17–Q20) ── */
+  {
+    section: "Policies, rights & security",
+    sIdx: 4,
+    q: "Do you have a documented Privacy Policy, Data Retention Policy, and a Data Protection Impact Assessment (DPIA) framework?",
+    hint: "These three documents are foundational accountability requirements under the DPDP Act. Absence is a direct compliance gap.",
+    opts: [
+      { text: "Yes — all three are documented, current, and accessible", score: 10, flag: "pass" },
+      { text: "Partially — we have a privacy policy but not retention policy or DPIA", score: 4, flag: "warn" },
+      { text: "Only a basic privacy policy — no retention policy or DPIA", score: 2, flag: "warn" },
+      { text: "None of these are formally documented", score: 0, flag: "crit" }
+    ]
+  },
+  {
+    section: "Policies, rights & security",
+    sIdx: 4,
+    q: "Do you have a mechanism to respond to data principal requests for access, correction, and erasure of their personal data?",
+    hint: "Sections 11–13 of the DPDP Act give individuals the right to access, correct, and erase their data. A defined, timely process is mandatory.",
+    opts: [
+      { text: "Yes — formal process with defined timelines and a named point of contact", score: 10, flag: "pass" },
+      { text: "Partially — requests are handled on a case-by-case basis", score: 4, flag: "warn" },
+      { text: "No — we have no formal mechanism for data principal requests", score: 0, flag: "crit" }
+    ]
+  },
+  {
+    section: "Policies, rights & security",
+    sIdx: 4,
+    q: "Have you implemented security safeguards such as encryption, access controls, and breach detection systems to protect personal data?",
+    hint: "Section 8(5) requires Data Fiduciaries to implement 'reasonable security safeguards'. Inadequate safeguards leading to a breach can attract fines of up to ₹250 Cr.",
+    opts: [
+      { text: "Yes — encryption at rest & transit, RBAC, audit logs, and regular pen-testing", score: 10, flag: "pass" },
+      { text: "Basic encryption and access controls — no formal breach detection", score: 5, flag: "warn" },
+      { text: "Minimal or no formal security controls in place", score: 0, flag: "crit" }
+    ]
+  },
+  {
+    section: "Policies, rights & security",
+    sIdx: 4,
+    q: "In case of a data breach, do you have a system to detect, report internally, and notify the Data Protection Board and affected users within legal timelines?",
+    hint: "The DPDP Act requires prompt breach notification to both the Data Protection Board and affected data principals. A 72-hour internal timeline is the international benchmark.",
+    opts: [
+      { text: "Yes — documented breach response plan tested in the last 12 months", score: 10, flag: "pass" },
+      { text: "Partially — a plan exists but has not been tested or formalised", score: 4, flag: "warn" },
+      { text: "No — we have no breach detection or notification process", score: 0, flag: "crit" }
+    ]
+  }
+];
+
+const SECTIONS = [
+  { name: "Role & entity", full: "Role & entity classification" },
+  { name: "Data types", full: "Data types & sensitivity" },
+  { name: "Storage & transfers", full: "Storage, sharing & transfers" },
+  { name: "Consent", full: "Consent & lawful basis" },
+  { name: "Policies & security", full: "Policies, rights & security" }
+];
+
+const FINDING_NOTES = {
+  pass: "Meets DPDP Act requirements for this area.",
+  warn: "Partially meets requirements — review and strengthen before enforcement begins.",
+  crit: "Does not meet DPDP Act requirements — immediate remediation recommended."
+};
+
+let answers = [], curQ = 0, userData = {};
+
+function startQuiz() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const company = document.getElementById('f-company').value.trim();
+  if (!name || !email || !company) { alert('Please fill in your name, email, and company name to begin.'); return; }
+  userData = { name, email, company,
+    industry: document.getElementById('f-industry').value,
+    size: document.getElementById('f-size').value,
+    role: document.getElementById('f-role').value
+  };
+  answers = new Array(QUESTIONS.length).fill(null);
+  curQ = 0;
+  buildSectionTabs();
+  renderQ();
+  show('scr-q');
+  hide('scr-form');
+}
+
+function buildSectionTabs() {
+  document.getElementById('sec-tabs').innerHTML = SECTIONS.map((s, i) =>
+    `<div class="stab ${i === 0 ? 'active' : ''}" id="stab-${i}">${s.name}</div>`
+  ).join('');
+}
+
+function updateSectionTabs() {
+  SECTIONS.forEach((_, i) => {
+    const el = document.getElementById('stab-' + i);
+    const qsInSec = QUESTIONS.filter(q => q.sIdx === i);
+    const answered = qsInSec.filter((_, j) => {
+      const globalIdx = QUESTIONS.findIndex(q => q.sIdx === i) + j;
+      return answers[globalIdx] !== null;
+    });
+    const curSec = QUESTIONS[curQ].sIdx;
+    el.className = 'stab' + (i < curSec ? ' done' : i === curSec ? ' active' : '');
+  });
+}
+
+function renderQ() {
+  const q = QUESTIONS[curQ];
+  const a = answers[curQ];
+  document.getElementById('q-sec-tag').textContent = q.section;
+  document.getElementById('q-num').textContent = `Question ${curQ + 1} of ${QUESTIONS.length}`;
+  document.getElementById('q-text').textContent = q.q;
+  const sub = document.getElementById('q-sub');
+  if (q.hint) { sub.textContent = q.hint; sub.classList.remove('hide'); }
+  else { sub.classList.add('hide'); }
+  document.getElementById('opts').innerHTML = q.opts.map((o, i) =>
+    `<div class="opt ${a === i ? 'sel' : ''}" onclick="pick(${i})">
+      <div class="opt-radio"></div>
+      <div class="opt-text">${o.text}</div>
+    </div>`
+  ).join('');
+  const pct = Math.round((curQ / QUESTIONS.length) * 100);
+  document.getElementById('prog-label').textContent = `Question ${curQ + 1} of ${QUESTIONS.length}`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('nav-info').textContent = `${QUESTIONS.length - curQ - 1} questions remaining`;
+  document.getElementById('btn-back').disabled = curQ === 0;
+  document.getElementById('btn-next').disabled = a === null;
+  document.getElementById('btn-next').textContent = curQ === QUESTIONS.length - 1 ? 'See my results →' : 'Next →';
+  updateSectionTabs();
+}
+
+function pick(i) {
+  answers[curQ] = i;
+  document.querySelectorAll('.opt').forEach((el, idx) => el.classList.toggle('sel', idx === i));
+  document.getElementById('btn-next').disabled = false;
+}
+
+function goNext() {
+  if (answers[curQ] === null) return;
+  if (curQ < QUESTIONS.length - 1) { curQ++; renderQ(); }
+  else runResults();
+}
+function goBack() { if (curQ > 0) { curQ--; renderQ(); } }
+
+function runResults() {
+  hide('scr-q');
+  show('scr-load');
+  const steps = ['Mapping your responses to DPDP Act clauses...','Scoring each compliance area...','Identifying critical risk gaps...','Benchmarking against DPDP requirements...','Building your personalised report...'];
+  document.getElementById('load-steps').innerHTML = steps.map((s, i) =>
+    `<div class="ls" id="ls${i}"><div class="ls-dot"></div>${s}</div>`
+  ).join('');
+  let i = 0;
+  const iv = setInterval(() => {
+    if (i > 0) document.getElementById('ls'+(i-1)).className = 'ls done';
+    if (i < steps.length) { document.getElementById('ls'+i).className = 'ls active'; i++; }
+    else { clearInterval(iv); setTimeout(showResults, 350); }
+  }, 500);
+}
+
+function computeScore() {
+  let total = 0, high = 0, partial = 0, good = 0;
+  const maxPossible = QUESTIONS.reduce((sum, q) => sum + Math.max(...q.opts.map(o => o.score)), 0);
+  QUESTIONS.forEach((q, i) => {
+    const opt = q.opts[answers[i]];
+    total += opt.score;
+    if (opt.flag === 'crit') high++;
+    else if (opt.flag === 'warn') partial++;
+    else good++;
+  });
+  return { score: Math.round((total / maxPossible) * 100), high, partial, good };
+}
+
+function computeSectionScores() {
+  return SECTIONS.map((sec, sIdx) => {
+    const qs = QUESTIONS.map((q, i) => ({ q, i })).filter(({ q }) => q.sIdx === sIdx);
+    const maxP = qs.reduce((s, { q }) => s + Math.max(...q.opts.map(o => o.score)), 0);
+    const earned = qs.reduce((s, { q, i }) => s + q.opts[answers[i]].score, 0);
+    return { name: sec.full, pct: Math.round((earned / maxP) * 100) };
+  });
+}
+
+function showResults() {
+  hide('scr-load');
+  show('scr-res');
+  document.getElementById('res-name').textContent = userData.company;
+  document.getElementById('g-email').value = userData.email;
+
+  const { score, high, partial, good } = computeScore();
+  animScore(score);
+  document.getElementById('st-h').textContent = high;
+  document.getElementById('st-p').textContent = partial;
+  document.getElementById('st-g').textContent = good;
+
+  let grade, verdict, rc, rt;
+  if (score >= 80) { grade = 'Strong compliance posture'; verdict = `${userData.company} shows solid DPDP foundations. A few targeted improvements will bring you to full audit-readiness.`; rc = 'rp-l'; rt = 'Low risk'; }
+  else if (score >= 55) { grade = 'Developing — gaps present'; verdict = `${userData.company} has partial compliance measures in place, but significant gaps that could attract Data Protection Board scrutiny.`; rc = 'rp-m'; rt = 'Medium risk'; }
+  else if (score >= 30) { grade = 'Serious compliance gaps'; verdict = `${userData.company} has critical DPDP Act violations. Immediate remediation is recommended to avoid fines of up to ₹250 Cr.`; rc = 'rp-h'; rt = 'High risk'; }
+  else { grade = 'Critical non-compliance'; verdict = `${userData.company} does not meet minimum DPDP Act requirements across multiple areas. This represents a major legal and reputational exposure.`; rc = 'rp-c'; rt = 'Critical risk'; }
+
+  // Save to database
+  saveAssessmentToDB(score, high, partial, good, rt);
+
+  document.getElementById('s-grade').textContent = grade;
+  document.getElementById('s-verdict').textContent = verdict;
+  document.getElementById('r-pill').className = 'rpill ' + rc;
+  document.getElementById('r-txt').textContent = rt;
+
+  const secScores = computeSectionScores();
+  document.getElementById('section-scores').innerHTML = secScores.map(s => {
+    const col = s.pct >= 70 ? '#1D9E75' : s.pct >= 40 ? '#d97706' : '#dc2626';
+    const txtCol = s.pct >= 70 ? 'var(--teal-mid)' : s.pct >= 40 ? '#d97706' : '#dc2626';
+    return `<div class="ss-card">
+      <div class="ss-label">Section score</div>
+      <div class="ss-name">${s.name}</div>
+      <div class="ss-track"><div class="ss-bar" style="width:${s.pct}%;background:${col}"></div></div>
+      <div class="ss-pct" style="color:${txtCol}">${s.pct}% compliant</div>
+    </div>`;
+  }).join('');
+
+  const crits = [], warns = [], passes = [];
+  QUESTIONS.forEach((q, i) => {
+    const opt = q.opts[answers[i]];
+    const item = { q: q.q.length > 80 ? q.q.substring(0, 78) + '…' : q.q, ans: opt.text, flag: opt.flag };
+    if (opt.flag === 'crit') crits.push(item);
+    else if (opt.flag === 'warn') warns.push(item);
+    else passes.push(item);
+  });
+  document.getElementById('findings').innerHTML = [...crits, ...warns, ...passes].map(f =>
+    `<div class="finding f-${f.flag}">
+      <div class="f-icon">${f.flag==='crit'?'!':f.flag==='warn'?'~':'✓'}</div>
+      <div class="f-body">
+        <div class="f-q">${f.q}</div>
+        <div class="f-ans">${f.ans}</div>
+        <div class="f-note">${FINDING_NOTES[f.flag]}</div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function animScore(target) {
+  const circ = 2 * Math.PI * 46;
+  const arc = document.getElementById('score-arc');
+  const num = document.getElementById('ring-num');
+  const col = target >= 70 ? '#1D9E75' : target >= 40 ? '#d97706' : '#dc2626';
+  arc.setAttribute('stroke', col);
+  let cur = 0;
+  const iv = setInterval(() => {
+    cur = Math.min(cur + 2, target);
+    arc.setAttribute('stroke-dashoffset', (circ - (cur / 100) * circ).toFixed(2));
+    num.textContent = cur;
+    if (cur >= target) clearInterval(iv);
+  }, 16);
+}
+
+function submitGate() {
+  const e = document.getElementById('g-email').value.trim();
+  if (!e || !e.includes('@')) { alert('Please enter a valid email address.'); return; }
+  document.getElementById('gate-card').innerHTML = `
+    <div style="padding:.75rem 0;text-align:center">
+      <div style="font-size:16px;font-weight:500;color:var(--teal-mid);margin-bottom:.375rem">Report on its way!</div>
+      <div style="font-size:13px;color:var(--text2)">Your personalised DPDPA compliance roadmap has been sent to <strong>${e}</strong>. Check your inbox.</div>
+    </div>`;
+}
+
+function saveAssessmentToDB(score, high, partial, good, riskLevel) {
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const API_BASE = (isLocal && window.location.port === '3000') ? `http://${window.location.hostname}:3001` : '';
+  
+  const payload = {
+    name: userData.name,
+    email: userData.email,
+    company: userData.company,
+    industry: userData.industry,
+    size: userData.size,
+    role: userData.role,
+    score, high, partial, good, riskLevel,
+    answers: answers.map((aIdx, qIdx) => ({
+      question: QUESTIONS[qIdx].q,
+      answer: QUESTIONS[qIdx].opts[aIdx].text,
+      flag: QUESTIONS[qIdx].opts[aIdx].flag
+    }))
+  };
+  fetch(`${API_BASE}/api/assessment`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) console.log('✅ Assessment saved to DB, id:', data.id);
+    else console.warn('⚠ DB save warning:', data.error);
+  })
+  .catch(err => console.warn('⚠ Could not save to DB:', err.message));
+}
+
+function resetTool() {
+  answers = []; curQ = 0;
+  hide('scr-res'); hide('scr-q'); hide('scr-load');
+  show('scr-form');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function show(id) { document.getElementById(id).classList.remove('h'); }
+function hide(id) { document.getElementById(id).classList.add('h'); }
+
+<link rel="stylesheet" href="/shared/cookie-banner.css">
+<script src="/shared/cookie-banner.js"></script>
+</body>
+</html>

@@ -34,6 +34,7 @@ export const Nav = () => {
     { label: "DPDP 2023", href: "/dpdp" },
     { label: "Checklist", href: "/checklist" },
     { label: "Pricing", href: "/pricing" },
+    { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
   ];
 

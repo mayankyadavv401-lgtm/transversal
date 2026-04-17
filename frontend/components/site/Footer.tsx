@@ -19,6 +19,7 @@ export const Footer: React.FC = () => (
           <Link href="/tour" className="hover:text-white">Tour</Link>
           <Link href="/dpdp" className="hover:text-white">DPDP 2023</Link>
           <Link href="/pricing" className="hover:text-white">Pricing</Link>
+          <Link href="/blog" className="hover:text-white">Blog</Link>
           <Link href="/faq" className="hover:text-white">FAQ</Link>
         </div>
         <div className="flex items-center gap-4 justify-end">

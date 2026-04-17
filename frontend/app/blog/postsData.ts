@@ -1,4 +1,13 @@
-export const blogPosts = [
+export type BlogPost = {
+  slug: string;
+  title: string;
+  description: string;
+  keywords: string[];
+  published: string;
+  readingTime: string;
+};
+
+export const blogPosts: BlogPost[] = [
   {
     slug: "what-is-dpdpa-2023",
     title: "What is DPDPA 2023? Complete Guide for Indian Businesses",
@@ -64,4 +73,5 @@ export const blogPosts = [
   },
 ];
 
-export const getBlogPost = (slug) => blogPosts.find((post) => post.slug === slug);
+export const getBlogPost = (slug: string): BlogPost | undefined =>
+  blogPosts.find((post) => post.slug === slug);
